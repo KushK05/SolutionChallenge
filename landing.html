@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffdbd0",
+                        "on-error-container": "#93000a",
+                        "secondary": "#6b5b55",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "inverse-primary": "#ffb59d",
+                        "primary-container": "#ac6047",
+                        "surface-container-highest": "#e7e2db",
+                        "surface-tint": "#914a33",
+                        "primary-fixed-dim": "#ffb59d",
+                        "surface-variant": "#e7e2db",
+                        "surface-dim": "#ded9d3",
+                        "primary": "#8e4831",
+                        "outline": "#87736d",
+                        "on-primary-fixed-variant": "#74341e",
+                        "tertiary": "#7c5401",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#d7c2ba",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fffbff",
+                        "outline-variant": "#d9c1ba",
+                        "on-primary-fixed": "#390b00",
+                        "tertiary-container": "#986c1d",
+                        "surface-container-high": "#ece7e1",
+                        "on-primary-container": "#fffbff",
+                        "inverse-on-surface": "#f5f0e9",
+                        "on-background": "#1d1c17",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#f4bd67",
+                        "background": "#fef9f2",
+                        "on-secondary-container": "#6f5f59",
+                        "on-secondary-fixed": "#241914",
+                        "secondary-fixed": "#f4ded6",
+                        "on-surface": "#1d1c17",
+                        "on-secondary-fixed-variant": "#52443e",
+                        "surface-bright": "#fef9f2",
+                        "secondary-container": "#f1dbd3",
+                        "surface-container-low": "#f8f3ec",
+                        "on-surface-variant": "#54433e",
+                        "inverse-surface": "#32302c",
+                        "on-tertiary-fixed": "#281800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f2ede6",
+                        "tertiary-fixed": "#ffddaf",
+                        "surface": "#fef9f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "card-padding": "32px",
+                        "margin-page": "40px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "stat-numeral": ["Newsreader"],
+                        "h1": ["Newsreader"],
+                        "h2": ["Newsreader"],
+                        "label-caps": ["Inter"],
+                        "h3": ["Newsreader"],
+                        "newsreader": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "stat-numeral": ["40px", {"lineHeight": "1.0", "fontWeight": "400"}],
+                        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .monk-scale-1 { background-color: #F6EDE4; }
+        .monk-scale-2 { background-color: #F3E7DB; }
+        .monk-scale-3 { background-color: #F7E2D0; }
+        .monk-scale-4 { background-color: #EADABA; }
+        .monk-scale-5 { background-color: #D7BD96; }
+        .monk-scale-6 { background-color: #A07E56; }
+        .monk-scale-7 { background-color: #825C43; }
+        .monk-scale-8 { background-color: #604134; }
+        .monk-scale-9 { background-color: #3A312A; }
+        .monk-scale-10 { background-color: #292420; }
+        
+        .topo-lines {
+            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 Q 50 10, 50 50 T 90 90 T 130 50 T 170 10' stroke='%23EFE3D4' fill='none'/%3E%3Cpath d='M10 50 Q 50 50, 50 90 T 90 130 T 130 90 T 170 50' stroke='%23EFE3D4' fill='none'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+
+        .bg-radial-warm {
+            background: radial-gradient(circle at 20% 30%, rgba(185, 106, 80, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(110, 95, 89, 0.05) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] border-r border-[#EFE3D4] dark:border-white/10 bg-[#2A2430] dark:bg-[#1A161E] flex flex-col h-screen z-50 font-newsreader tracking-tight">
+<div class="p-8">
+<h1 class="text-2xl font-bold text-white font-newsreader">DermEquity</h1>
+<p class="text-stone-400 text-xs mt-1">Clinical AI Fairness</p>
+</div>
+<nav class="flex-1 px-4">
+<div class="space-y-1">
+<!-- Dashboard Active -->
+<a class="border-l-4 border-[#B96A50] text-[#B96A50] bg-white/5 py-3 px-6 flex items-center gap-3 transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 hover:bg-white/5 py-3 px-6 flex items-center gap-3 transition-colors transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="text-sm">Uploads</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 hover:bg-white/5 py-3 px-6 flex items-center gap-3 transition-colors transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-sm">Audit Workflow</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 hover:bg-white/5 py-3 px-6 flex items-center gap-3 transition-colors transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">gallery_thumbnail</span>
+<span class="text-sm">Image Explorer</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 hover:bg-white/5 py-3 px-6 flex items-center gap-3 transition-colors transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<span class="text-sm">Augmentation</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 hover:bg-white/5 py-3 px-6 flex items-center gap-3 transition-colors transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm">Report Cards</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 hover:bg-white/5 py-3 px-6 flex items-center gap-3 transition-colors transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</div>
+</nav>
+<div class="px-6 py-6 border-t border-white/10">
+<button class="w-full bg-[#B96A50] text-white py-3 rounded text-sm font-medium hover:opacity-90 transition-opacity">
+                New Audit
+            </button>
+<div class="mt-6 space-y-2">
+<a class="text-stone-500 hover:text-stone-300 text-xs flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">menu_book</span> Documentation
+                </a>
+<a class="text-stone-500 hover:text-stone-300 text-xs flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span> Support
+                </a>
+</div>
+</div>
+</aside>
+<!-- Content Area -->
+<main class="ml-[280px]">
+<!-- TopAppBar -->
+<header class="w-full h-16 sticky top-0 border-b border-[#EFE3D4] bg-[#FAF9F6] flex items-center justify-between px-8 z-40 shadow-[0_4px_20px_rgba(43,31,26,0.05)]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#2A2430] font-newsreader">DermEquity</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-[#B96A50] border-b-2 border-[#B96A50] pb-1 font-newsreader italic text-sm" href="#">Research</a>
+<a class="text-stone-500 hover:text-[#2A2430] font-newsreader italic text-sm" href="#">Methodology</a>
+<a class="text-stone-500 hover:text-[#2A2430] font-newsreader italic text-sm" href="#">Fairness Scale</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border-none rounded-full py-1.5 px-4 text-xs w-48 focus:ring-1 focus:ring-primary" placeholder="Search report ID..." type="text"/>
+</div>
+<div class="flex items-center gap-4 border-l border-[#EFE3D4] pl-6">
+<span class="material-symbols-outlined text-stone-500 cursor-pointer hover:opacity-80">notifications</span>
+<span class="material-symbols-outlined text-stone-500 cursor-pointer hover:opacity-80">account_circle</span>
+<button class="bg-primary text-white px-4 py-1.5 rounded-full text-xs font-medium hover:opacity-90 active:opacity-70 transition-all">Export Report</button>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-[870px] bg-background bg-radial-warm overflow-hidden px-12 pt-20 pb-32">
+<div class="topo-lines absolute inset-0 pointer-events-none"></div>
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="z-10">
+<span class="inline-block px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full font-label-caps text-[10px] tracking-widest mb-6">CLINICAL AI STANDARDS 2.0</span>
+<h1 class="font-h1 text-h1 text-inverse-surface mb-6 leading-tight">
+                        Bridging the <span class="italic font-newsreader">Fairness Gap</span> in Dermatology AI.
+                    </h1>
+<p class="text-body-lg text-secondary max-w-lg mb-10 leading-relaxed">
+                        An rigorous audit framework and dataset augmentation tool designed to ensure medical imaging models perform equitably across the full spectrum of human skin tones.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-[#2A2430] text-[#fef9f2] font-body-md px-10 py-4 rounded shadow-lg hover:opacity-95 transition-all">Start Audit</button>
+<button class="border-2 border-[#B96A50] text-[#B96A50] font-body-md px-10 py-4 rounded hover:bg-[#B96A50]/5 transition-all">View Methodology</button>
+</div>
+<div class="mt-12 flex items-center gap-4 grayscale opacity-60">
+<p class="font-label-caps text-[10px] text-stone-500">TRUSTED BY CLINICAL TEAMS AT</p>
+<div class="h-px bg-stone-300 w-12"></div>
+<span class="font-newsreader font-bold text-lg">BioMed</span>
+<span class="font-newsreader font-bold text-lg">DermaPath</span>
+<span class="font-newsreader font-bold text-lg">FairScan</span>
+</div>
+</div>
+<!-- Floating Dashboard Preview -->
+<div class="relative flex justify-center">
+<div class="bg-white border border-[#EFE3D4] p-8 rounded-xl w-full max-w-lg shadow-[0_20px_50px_rgba(43,31,26,0.1)] relative z-20">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="font-h3 text-h3 text-[#2A2430] mb-1">Audit Overview</h3>
+<p class="text-xs text-stone-400">Project: Global_Scan_X4</p>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-[#B96A50] flex items-center justify-center relative">
+<span class="text-xs font-bold text-[#B96A50]">84%</span>
+<div class="absolute -bottom-2 -right-2 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
+<span class="text-[8px] font-bold text-amber-800">STABLE</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="font-label-caps text-[10px] text-stone-500 mb-3 block">MONK SKIN-TONE DISTRIBUTION</label>
+<div class="flex items-end gap-1.5 h-24">
+<div class="flex-1 monk-scale-1 h-[20%] rounded-t-sm" title="MST 1"></div>
+<div class="flex-1 monk-scale-2 h-[35%] rounded-t-sm" title="MST 2"></div>
+<div class="flex-1 monk-scale-3 h-[50%] rounded-t-sm" title="MST 3"></div>
+<div class="flex-1 monk-scale-4 h-[75%] rounded-t-sm" title="MST 4"></div>
+<div class="flex-1 monk-scale-5 h-[90%] rounded-t-sm" title="MST 5"></div>
+<div class="flex-1 monk-scale-6 h-[80%] rounded-t-sm" title="MST 6"></div>
+<div class="flex-1 monk-scale-7 h-[60%] rounded-t-sm" title="MST 7"></div>
+<div class="flex-1 monk-scale-8 h-[40%] rounded-t-sm" title="MST 8"></div>
+<div class="flex-1 monk-scale-9 h-[25%] rounded-t-sm" title="MST 9"></div>
+<div class="flex-1 monk-scale-10 h-[10%] rounded-t-sm" title="MST 10"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[8px] text-stone-400">Fair</span>
+<span class="text-[8px] text-stone-400">Deep</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded border border-[#EFE3D4] flex items-center gap-4">
+<span class="material-symbols-outlined text-[#B96A50]" style="font-variation-settings: 'FILL' 1;">description</span>
+<div class="flex-1">
+<p class="text-[11px] font-bold text-stone-800">Final Audit Report.pdf</p>
+<p class="text-[9px] text-stone-500">Last updated 12 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-stone-400 text-lg">download</span>
+</div>
+</div>
+</div>
+<!-- Decorative back elements -->
+<div class="absolute -top-6 -right-6 w-full h-full bg-[#FAF9F6] border border-[#EFE3D4] rounded-xl -z-10 rotate-2 opacity-50"></div>
+<div class="absolute -bottom-4 -left-4 w-48 h-48 rounded-full bg-[#B96A50]/5 blur-3xl -z-20"></div>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid -->
+<section class="bg-[#FAF9F6] py-32 px-12 relative overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div class="max-w-2xl">
+<span class="text-primary font-label-caps tracking-widest text-xs mb-3 block">CORE CAPABILITIES</span>
+<h2 class="font-h2 text-h2 text-[#2A2430]">A rigorous pipeline for <span class="italic font-newsreader">unbiased</span> diagnostics.</h2>
+</div>
+<p class="text-secondary max-w-sm text-sm">Validated workflows to identify and mitigate latent biases in dermatological datasets.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-white border border-[#EFE3D4] p-8 rounded-lg hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-tertiary-fixed-dim rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary">cloud_upload</span>
+</div>
+<h3 class="font-h3 text-xl text-[#2A2430] mb-4">Upload Dataset</h3>
+<p class="text-sm text-stone-500 leading-relaxed mb-6">Securely ingest clinical imagery with automatic privacy scrubbing and metadata normalization.</p>
+<div class="pt-4 border-t border-[#EFE3D4]">
+<a class="text-xs font-bold text-tertiary hover:underline flex items-center gap-2" href="#">LEARN MORE <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-[#EFE3D4] p-8 rounded-lg hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">biotech</span>
+</div>
+<h3 class="font-h3 text-xl text-[#2A2430] mb-4">Bias Audit</h3>
+<p class="text-sm text-stone-500 leading-relaxed mb-6">Multi-dimensional analysis against the Monk Skin Tone scale to detect performance disparities.</p>
+<div class="pt-4 border-t border-[#EFE3D4]">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-2" href="#">LEARN MORE <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-[#EFE3D4] p-8 rounded-lg hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary">auto_fix_high</span>
+</div>
+<h3 class="font-h3 text-xl text-[#2A2430] mb-4">Balanced Augmentation</h3>
+<p class="text-sm text-stone-500 leading-relaxed mb-6">AI-driven generative tools to synthetically balance underrepresented skin tone cohorts.</p>
+<div class="pt-4 border-t border-[#EFE3D4]">
+<a class="text-xs font-bold text-secondary hover:underline flex items-center gap-2" href="#">LEARN MORE <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white border border-[#EFE3D4] p-8 rounded-lg hover:shadow-xl transition-all duration-300 group">
+<div class="w-12 h-12 bg-[#3A312A]/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[#3A312A]">description</span>
+</div>
+<h3 class="font-h3 text-xl text-[#2A2430] mb-4">Fairness Report</h3>
+<p class="text-sm text-stone-500 leading-relaxed mb-6">Editorial-grade PDF certificates and diagnostic deep-dives for institutional compliance.</p>
+<div class="pt-4 border-t border-[#EFE3D4]">
+<a class="text-xs font-bold text-[#3A312A] hover:underline flex items-center gap-2" href="#">LEARN MORE <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Aesthetic Divider -->
+<div class="h-32 bg-gradient-to-b from-[#FAF9F6] to-background"></div>
+<!-- Detail Section with Image -->
+<section class="py-24 px-12">
+<div class="max-w-container-max mx-auto bg-white border border-[#EFE3D4] rounded-2xl overflow-hidden shadow-sm flex flex-col lg:flex-row">
+<div class="lg:w-1/2 p-16">
+<h2 class="font-h2 text-h2 mb-8">Clinical Precision meets <br/><span class="italic">Ethical Accountability</span>.</h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<div>
+<h4 class="font-bold text-[#2A2430] mb-1">Standardized Metrics</h4>
+<p class="text-sm text-stone-500">We utilize the Monk Skin Tone (MST) scale, the industry standard for inclusive computer vision.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary">diversity_1</span>
+</div>
+<div>
+<h4 class="font-bold text-[#2A2430] mb-1">Dataset Synthetic Balancing</h4>
+<p class="text-sm text-stone-500">Proprietary GAN architecture generates high-fidelity medical skin variations for testing.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary">gavel</span>
+</div>
+<div>
+<h4 class="font-bold text-[#2A2430] mb-1">Audit Compliance</h4>
+<p class="text-sm text-stone-500">Generate full traceability logs for FDA and EMA regulatory submissions.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 min-h-[400px] relative">
+<img alt="Clinical Research" class="absolute inset-0 w-full h-full object-cover" data-alt="high-end clinical research laboratory environment with soft natural light, focused scientist examining diagnostic imaging on a sleek minimal monitor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgRAVogl_e2ID5LS4VbQdVVxG31w5PSIZJ6xy7U_lY6vXTvIwJO_K_cacVV4_ojPzXd64p_jiEOB6Hz2Uua66cdlTKThnSpTqWDK6wupcNJMqT4wJ2686njnCqzvjRGWvYGD_gciw8KfkCZv5aTuXbvmWh6jc67rHH7PPk-iaTxKO4l6O0ACWZEH0F7jOnR5I9dUkPibseLDrkvRQL_eMRcgwPO9qo3iSEZnb8z69h719tGin2-6vFgYifz-uHSlo6TUF0Av17gLA"/>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-[#EFE3D4] py-12 bg-[#FAF9F6]">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div>
+<h4 class="text-lg font-semibold text-[#2A2430] font-newsreader mb-2">DermEquity</h4>
+<p class="font-newsreader text-sm uppercase tracking-widest text-stone-400">© 2024 DermEquity Clinical AI. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-end gap-x-8 gap-y-4">
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Privacy Policy</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Audit Standards</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Fairness Methodology</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

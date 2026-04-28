@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DermEquity | Audit Workflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffdbd0",
+                        "on-error-container": "#93000a",
+                        "secondary": "#6b5b55",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "inverse-primary": "#ffb59d",
+                        "primary-container": "#ac6047",
+                        "surface-container-highest": "#e7e2db",
+                        "surface-tint": "#914a33",
+                        "primary-fixed-dim": "#ffb59d",
+                        "surface-variant": "#e7e2db",
+                        "surface-dim": "#ded9d3",
+                        "primary": "#8e4831",
+                        "outline": "#87736d",
+                        "on-primary-fixed-variant": "#74341e",
+                        "tertiary": "#7c5401",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#d7c2ba",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fffbff",
+                        "outline-variant": "#d9c1ba",
+                        "on-primary-fixed": "#390b00",
+                        "tertiary-container": "#986c1d",
+                        "surface-container-high": "#ece7e1",
+                        "on-primary-container": "#fffbff",
+                        "inverse-on-surface": "#f5f0e9",
+                        "on-background": "#1d1c17",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#f4bd67",
+                        "background": "#fef9f2",
+                        "on-secondary-container": "#6f5f59",
+                        "on-secondary-fixed": "#241914",
+                        "secondary-fixed": "#f4ded6",
+                        "on-surface": "#1d1c17",
+                        "on-secondary-fixed-variant": "#52443e",
+                        "surface-bright": "#fef9f2",
+                        "secondary-container": "#f1dbd3",
+                        "surface-container-low": "#f8f3ec",
+                        "on-surface-variant": "#54433e",
+                        "inverse-surface": "#32302c",
+                        "on-tertiary-fixed": "#281800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f2ede6",
+                        "tertiary-fixed": "#ffddaf",
+                        "surface": "#fef9f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "card-padding": "32px",
+                        "margin-page": "40px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "stat-numeral": ["Newsreader"],
+                        "h1": ["Newsreader"],
+                        "h2": ["Newsreader"],
+                        "label-caps": ["Inter"],
+                        "h3": ["Newsreader"],
+                        "newsreader": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "stat-numeral": ["40px", {"lineHeight": "1.0", "fontWeight": "400"}],
+                        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ita-formula {
+            font-family: 'Newsreader', serif;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] border-r border-[#EFE3D4] bg-[#2A2430] flex flex-col z-50">
+<div class="p-8">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white font-newsreader font-bold text-xl">D</div>
+<div>
+<h1 class="text-2xl font-bold text-white font-newsreader tracking-tight">DermEquity</h1>
+<p class="text-xs text-stone-400 font-label-caps uppercase tracking-widest">Clinical AI Fairness</p>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white font-label-caps uppercase tracking-widest rounded-lg mb-10 hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> New Audit
+            </button>
+<nav class="flex flex-col gap-1">
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-newsreader tracking-tight">Dashboard</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+<span class="font-newsreader tracking-tight">Uploads</span>
+</a>
+<a class="border-l-4 border-[#B96A50] text-[#B96A50] bg-white/5 py-3 px-6 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-newsreader tracking-tight">Audit Workflow</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="gallery_thumbnail">gallery_thumbnail</span>
+<span class="font-newsreader tracking-tight">Image Explorer</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="auto_fix_high">auto_fix_high</span>
+<span class="font-newsreader tracking-tight">Augmentation</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-newsreader tracking-tight">Report Cards</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-newsreader tracking-tight">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-8 border-t border-white/10">
+<nav class="flex flex-col gap-1">
+<a class="text-stone-400 hover:text-stone-100 py-2 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-sm font-newsreader">Documentation</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-2 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="text-sm font-newsreader">Support</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pl-[280px] min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full h-16 sticky top-0 bg-[#FAF9F6] border-b border-[#EFE3D4] flex items-center justify-between px-8 z-40">
+<div class="flex items-center gap-8">
+<h2 class="text-xl font-bold text-[#2A2430] font-newsreader">Audit Workflow</h2>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-newsreader italic text-stone-500 hover:text-[#2A2430]" href="#">Research</a>
+<a class="font-newsreader italic text-[#B96A50] border-b-2 border-[#B96A50] pb-1" href="#">Methodology</a>
+<a class="font-newsreader italic text-stone-500 hover:text-[#2A2430]" href="#">Fairness Scale</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-stone-500 cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+<button class="text-[#B96A50] font-label-caps uppercase tracking-widest text-xs border border-[#B96A50] px-4 py-2 rounded hover:bg-primary-fixed transition-colors">Export Report</button>
+<div class="flex items-center gap-3 pl-6 border-l border-[#EFE3D4]">
+<span class="material-symbols-outlined text-stone-500" data-icon="account_circle">account_circle</span>
+<span class="font-newsreader text-stone-800">Admin</span>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<section class="p-10 max-w-7xl mx-auto">
+<!-- Workflow Stepper -->
+<div class="relative mb-16 px-4">
+<div class="absolute top-1/2 left-0 w-full h-[1px] bg-primary/20 -translate-y-1/2 z-0"></div>
+<div class="grid grid-cols-4 gap-8 relative z-10">
+<!-- Step 1: Completed -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center mb-4 shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<span class="font-label-caps text-on-surface-variant uppercase tracking-widest text-center">Data Ingest</span>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center mb-4 shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<span class="font-label-caps text-on-surface-variant uppercase tracking-widest text-center">Skin Tone Class.</span>
+</div>
+<!-- Step 3: Active -->
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-tertiary flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(152,108,29,0.3)] ring-4 ring-tertiary/10">
+<span class="material-symbols-outlined text-tertiary" data-icon="biotech">biotech</span>
+</div>
+<span class="font-label-caps text-tertiary uppercase tracking-widest text-center font-bold">Bias Analysis</span>
+</div>
+<!-- Step 4: Pending -->
+<div class="flex flex-col items-center opacity-50">
+<div class="w-12 h-12 rounded-full bg-[#f2ede6] border border-[#EFE3D4] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-stone-400" data-icon="description">description</span>
+</div>
+<span class="font-label-caps text-stone-400 uppercase tracking-widest text-center">Fairness Report</span>
+</div>
+</div>
+</div>
+<!-- Bento Content Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Pipeline Card -->
+<div class="col-span-8 bg-surface-container-lowest border border-[#EFE3D4] p-card-padding rounded-xl shadow-[0_4px_20px_rgba(43,31,26,0.05)]">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-h3 text-on-background">Algorithmic Bias Analysis</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary font-label-caps text-[10px] uppercase rounded-full">Processing: Batch_72A</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="p-6 bg-surface-container-low border-l-4 border-primary rounded-r-lg">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="balance">balance</span>
+</div>
+<div>
+<h4 class="font-newsreader font-bold text-lg text-on-background mb-1">Disparate Impact Ratio</h4>
+<p class="text-on-surface-variant text-body-md leading-relaxed">Systematic evaluation of predictive performance across the Monk Skin Tone (MST) scale. Current parity score: <span class="font-bold text-primary italic">0.86</span></p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="p-6 border border-[#EFE3D4] rounded-lg bg-surface-bright">
+<span class="font-label-caps text-stone-500 uppercase text-[10px]">Reference Group</span>
+<p class="font-newsreader text-xl font-medium text-on-background mt-2">Type I - IV (MST)</p>
+<div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+<div class="p-6 border border-[#EFE3D4] rounded-lg bg-surface-bright">
+<span class="font-label-caps text-stone-500 uppercase text-[10px]">Target Group</span>
+<p class="font-newsreader text-xl font-medium text-on-background mt-2">Type V - X (MST)</p>
+<div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-[#EFE3D4]">
+<img class="w-full h-48 object-cover rounded-lg mb-4 grayscale opacity-40" data-alt="microscopic view of skin cells with abstract medical data overlays in warm earth tones and professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFP7DciVvkOEY3e-QY_ag4_LcHaBbmDTpylsnUIO6zZ441hlVBKBHeiQZTm4qd_jNjGS-NrcCAHQJiKllTTSFgzcjEW16GAdI3QXfiqXT7XvS4oe6xtoC7DoooRk0gahENH0LOI7pb3qOt-XRynf2bgzqqn56-8ZuCwse0IYj2XrSVcR0CbC5l4ur_xDKfBO9oGH-mrdAIOgoSBecGSoJzeTF0pvCRY2o6eKxQV0kbO1k2jARC55G-lg2W3l2P-90GsNUm6ebUNOg"/>
+<div class="flex justify-between items-center">
+<p class="text-sm font-newsreader italic text-stone-500">Visualization: Predictive Variance across Demographic Strata</p>
+<button class="flex items-center gap-2 text-primary font-label-caps uppercase text-xs hover:underline">
+                                    Expand Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Sidebar Widgets -->
+<div class="col-span-4 space-y-8">
+<!-- Audit Science Card -->
+<div class="bg-secondary-container/30 border border-outline-variant p-card-padding rounded-xl">
+<h4 class="font-h3 text-on-secondary-container mb-4">Audit Science</h4>
+<p class="text-on-secondary-container text-sm leading-relaxed mb-6 font-newsreader italic">
+                            The foundation of our fairness audit relies on the Individual Typology Angle (ITA) to provide an objective measurement of skin color.
+                        </p>
+<!-- ITA Formula Visual -->
+<div class="p-6 bg-white/40 border border-white/60 rounded-lg flex flex-col items-center justify-center gap-3">
+<span class="font-label-caps text-stone-500 uppercase text-[10px]">Scientific Metric</span>
+<div class="ita-formula text-2xl text-on-background tracking-widest">
+                                ITA = [arctan(L* - 50)/b*] × (180/π)
+                            </div>
+<span class="text-xs text-stone-400 font-newsreader">Objective Skin Pigmentation Index</span>
+</div>
+<div class="mt-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="menu_book">menu_book</span>
+<a class="text-sm font-label-caps text-secondary underline hover:text-primary transition-colors" href="#">Review Whitepaper</a>
+</div>
+</div>
+<!-- Workflow Progress Widget -->
+<div class="bg-surface-container-low border border-[#EFE3D4] p-6 rounded-xl">
+<h4 class="font-label-caps text-on-surface uppercase tracking-widest mb-4">Pipeline Status</h4>
+<div class="space-y-4">
+<div class="flex justify-between text-sm">
+<span class="font-newsreader">Computational Load</span>
+<span class="font-label-caps">62%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full">
+<div class="h-full bg-tertiary w-[62%]"></div>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-4 border-t border-[#EFE3D4]">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-xs font-label-caps text-on-surface-variant">Live: Neural Parity Benchmarking</span>
+</div>
+</div>
+</div>
+<!-- Quick Action -->
+<div class="bg-[#2A2430] p-6 rounded-xl text-white">
+<h4 class="font-newsreader text-xl mb-2">Need a peer review?</h4>
+<p class="text-stone-400 text-sm mb-4">Invite a clinical consultant to audit these results before final sign-off.</p>
+<button class="w-full py-3 bg-white text-[#2A2430] font-label-caps uppercase text-xs rounded hover:bg-stone-200 transition-all">Invite Expert</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-[#EFE3D4] py-12 mt-12 bg-[#FAF9F6]">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div>
+<h5 class="text-lg font-semibold text-[#2A2430] font-newsreader mb-2">DermEquity Clinical AI</h5>
+<p class="font-newsreader text-sm text-stone-400 uppercase tracking-widest">© 2024 DermEquity Clinical AI. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-6 md:justify-end">
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-stone-600 transition-colors" href="#">Privacy Policy</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-stone-600 transition-colors" href="#">Audit Standards</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-stone-600 transition-colors" href="#">Fairness Methodology</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors underline underline-offset-4" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

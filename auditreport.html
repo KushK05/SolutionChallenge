@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DermEquity | Fairness Report Card</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#ffdbd0",
+                    "on-error-container": "#93000a",
+                    "secondary": "#6b5b55",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#614000",
+                    "inverse-primary": "#ffb59d",
+                    "primary-container": "#ac6047",
+                    "surface-container-highest": "#e7e2db",
+                    "surface-tint": "#914a33",
+                    "primary-fixed-dim": "#ffb59d",
+                    "surface-variant": "#e7e2db",
+                    "surface-dim": "#ded9d3",
+                    "primary": "#8e4831",
+                    "outline": "#87736d",
+                    "on-primary-fixed-variant": "#74341e",
+                    "tertiary": "#7c5401",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#d7c2ba",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fffbff",
+                    "outline-variant": "#d9c1ba",
+                    "on-primary-fixed": "#390b00",
+                    "tertiary-container": "#986c1d",
+                    "surface-container-high": "#ece7e1",
+                    "on-primary-container": "#fffbff",
+                    "inverse-on-surface": "#f5f0e9",
+                    "on-background": "#1d1c17",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#f4bd67",
+                    "background": "#fef9f2",
+                    "on-secondary-container": "#6f5f59",
+                    "on-secondary-fixed": "#241914",
+                    "secondary-fixed": "#f4ded6",
+                    "on-surface": "#1d1c17",
+                    "on-secondary-fixed-variant": "#52443e",
+                    "surface-bright": "#fef9f2",
+                    "secondary-container": "#f1dbd3",
+                    "surface-container-low": "#f8f3ec",
+                    "on-surface-variant": "#54433e",
+                    "inverse-surface": "#32302c",
+                    "on-tertiary-fixed": "#281800",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#f2ede6",
+                    "tertiary-fixed": "#ffddaf",
+                    "surface": "#fef9f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "card-padding": "32px",
+                    "margin-page": "40px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "stat-numeral": ["Newsreader"],
+                    "h1": ["Newsreader"],
+                    "h2": ["Newsreader"],
+                    "label-caps": ["Inter"],
+                    "h3": ["Newsreader"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "stat-numeral": ["40px", {"lineHeight": "1.0", "fontWeight": "400"}],
+                    "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .font-newsreader { font-family: 'Newsreader', serif; }
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] border-r border-[#EFE3D4] bg-[#2A2430] flex flex-col z-50">
+<div class="p-8">
+<h1 class="text-2xl font-bold text-white font-newsreader">DermEquity</h1>
+<p class="text-stone-400 text-xs tracking-widest uppercase mt-1">Clinical AI Fairness</p>
+</div>
+<nav class="flex-1 mt-4">
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="font-body-md">Uploads</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-body-md">Audit Workflow</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">gallery_thumbnail</span>
+<span class="font-body-md">Image Explorer</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<span class="font-body-md">Augmentation</span>
+</a>
+<!-- Active State -->
+<a class="border-l-4 border-[#B96A50] text-[#B96A50] bg-white/5 py-3 px-6 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md">Report Cards</span>
+</a>
+<a class="text-stone-400 hover:text-stone-100 py-3 px-6 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-white/10 p-6 space-y-4">
+<button class="w-full bg-[#B96A50] text-white py-3 px-4 rounded-lg font-label-caps text-center hover:opacity-90 transition-opacity">
+                New Audit
+            </button>
+<div class="space-y-2">
+<a class="text-stone-400 hover:text-stone-100 flex items-center gap-2 text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">menu_book</span>
+                    Documentation
+                </a>
+<a class="text-stone-400 hover:text-stone-100 flex items-center gap-2 text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+                    Support
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-[280px]">
+<!-- TopAppBar -->
+<header class="w-full h-16 sticky top-0 border-b border-[#EFE3D4] bg-[#FAF9F6] flex items-center justify-between px-8 z-40">
+<div class="flex items-center gap-8">
+<span class="text-stone-500 font-label-caps uppercase">Analysis / 2024-Q3-AD01</span>
+<nav class="flex items-center gap-6">
+<a class="text-stone-500 hover:text-[#2A2430] font-newsreader italic" href="#">Research</a>
+<a class="text-stone-500 hover:text-[#2A2430] font-newsreader italic" href="#">Methodology</a>
+<a class="text-[#B96A50] border-b-2 border-[#B96A50] pb-1 font-newsreader italic" href="#">Fairness Scale</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-stone-500 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-[#F2EDE6] border-none rounded-full text-sm focus:ring-1 focus:ring-primary" placeholder="Search Audit ID..." type="text"/>
+</div>
+<button class="bg-[#2A2430] text-white px-6 py-2 rounded-lg font-label-caps text-xs hover:bg-[#3D3545] transition-colors">Export Report</button>
+<div class="flex items-center gap-3 border-l border-[#EFE3D4] ml-2 pl-4">
+<span class="material-symbols-outlined text-stone-500 hover:text-primary cursor-pointer">notifications</span>
+<img class="w-8 h-8 rounded-full border-2 border-white shadow-sm" data-alt="Portrait of a professional clinical AI researcher in a minimalist bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiQiv-0NNBj7Q_nT1NKG9_81cOyefu4lwkBcKYBBAT6DeM0KcW-ljmEBOCRy3zf2Qkyiy2jSUKEV1fD24gHAY1GCsFortqq5-kbFg3CJnU5whma_nITw-Te6s2XDc7gHggqcVyN8xwltvvYQ-zLIwfODb3XUVrH5JMSl8xdhZ4hhkbUv-YtNUf-dzibVAbIRpThV-o9meP8TOEyuNG9MQOU-JuAR6TDJ6CC3Q5wobux5e7RpkU7qyBMgDUpDTpIfWnBEOcIQaH_MY"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="p-10 max-w-[1200px] mx-auto">
+<!-- Report Header -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-h1 font-h1 text-[#2A2430]">Fairness Report Card</h2>
+<p class="text-stone-500 font-newsreader italic mt-2 text-lg">Phase III: Post-Augmentation Clinical Validation</p>
+</div>
+<div class="bg-[#FDF3E1] border border-tertiary-container text-tertiary px-4 py-2 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-[11px]">Improved Representation</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Main Report Column -->
+<div class="col-span-8 space-y-10">
+<!-- Executive Summary Card -->
+<section class="bg-white paper-texture p-10 border border-[#EFE3D4] shadow-[0_4px_20px_rgba(43,31,26,0.05)] rounded-sm">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-stat-numeral text-primary/40">01</span>
+<h3 class="text-h2 font-h2 text-[#2A2430]">Executive Summary</h3>
+</div>
+<div class="grid grid-cols-3 gap-8 mb-10">
+<div class="p-6 bg-[#FDFBF7] border-l-4 border-tertiary">
+<p class="font-label-caps text-stone-400 mb-2">Fairness Delta</p>
+<span class="text-stat-numeral font-stat-numeral text-tertiary">+67%</span>
+<p class="text-xs text-stone-500 mt-2">Overall disparity reduction</p>
+</div>
+<div class="p-6 bg-[#FDFBF7] border-l-4 border-tertiary">
+<p class="font-label-caps text-stone-400 mb-2">Cohort Balance</p>
+<span class="text-stat-numeral font-stat-numeral text-tertiary">92/100</span>
+<p class="text-xs text-stone-500 mt-2">Diversity index achieved</p>
+</div>
+<div class="p-6 bg-[#FDFBF7] border-l-4 border-tertiary">
+<p class="font-label-caps text-stone-400 mb-2">Audit Status</p>
+<span class="text-stat-numeral font-stat-numeral text-tertiary">PASSED</span>
+<p class="text-xs text-stone-500 mt-2">Regulatory compliance ready</p>
+</div>
+</div>
+<p class="font-body-lg text-on-surface-variant leading-relaxed">
+                            Following the identification of significant performance gaps in Fitzpatrick Scale types V and VI, the model underwent a targeted <span class="border-b-2 border-tertiary/30 italic">Synthetic Bias Mitigation</span> cycle. Clinical validation confirms that the performance variance across skin tones has been neutralized below the 5% acceptable threshold.
+                        </p>
+</section>
+<!-- Bias Analysis Card -->
+<section class="bg-white paper-texture p-10 border border-[#EFE3D4] shadow-[0_4px_20px_rgba(43,31,26,0.05)] rounded-sm">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-stat-numeral text-primary/40">02</span>
+<h3 class="text-h2 font-h2 text-[#2A2430]">Bias Analysis</h3>
+</div>
+<div class="space-y-8">
+<div>
+<div class="flex justify-between items-end mb-3">
+<h4 class="font-newsreader text-xl text-[#2A2430]">Skin Tone Performance Variance</h4>
+<span class="font-label-caps text-primary">Terracotta Warning: Lower Tail</span>
+</div>
+<div class="h-24 w-full bg-[#FAF9F6] flex items-end gap-1 px-4 border border-[#EFE3D4]">
+<!-- Bar Chart Mockup using Skin Tone colors -->
+<div class="flex-1 bg-[#F9EBD3] h-[80%] rounded-t-sm" title="I"></div>
+<div class="flex-1 bg-[#F3D1A5] h-[85%] rounded-t-sm" title="II"></div>
+<div class="flex-1 bg-[#E1AD72] h-[92%] rounded-t-sm" title="III"></div>
+<div class="flex-1 bg-[#A57143] h-[88%] rounded-t-sm" title="IV"></div>
+<div class="flex-1 bg-[#7E4C2C] h-[95%] rounded-t-sm border-2 border-primary" title="V (Augmented)"></div>
+<div class="flex-1 bg-[#3A2214] h-[91%] rounded-t-sm border-2 border-primary" title="VI (Augmented)"></div>
+</div>
+<p class="text-sm text-stone-500 mt-4 italic">Note: Fitzpatrick V and VI show marked improvement following the injection of 4,200 synthetic clinical samples.</p>
+</div>
+<div class="p-6 border border-primary/20 bg-primary-container/5 rounded-lg flex gap-6 items-start">
+<span class="material-symbols-outlined text-primary text-3xl">biotech</span>
+<div>
+<h5 class="font-newsreader font-bold text-primary">Critical Finding: Edge Case Sensitivity</h5>
+<p class="text-body-md text-on-surface-variant mt-1">Intersectional analysis revealed that lighting conditions (sub-400 lux) previously exacerbated bias. Post-augmentation robustness tests show a <span class="font-bold">42% resilience gain</span> in low-light diagnostic scenarios.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Augmentation Impact Card -->
+<section class="bg-white paper-texture p-10 border border-[#EFE3D4] shadow-[0_4px_20px_rgba(43,31,26,0.05)] rounded-sm">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-stat-numeral text-primary/40">03</span>
+<h3 class="text-h2 font-h2 text-[#2A2430]">Augmentation Impact</h3>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="relative rounded-lg overflow-hidden border border-[#EFE3D4] aspect-video group">
+<img class="w-full h-full object-cover" data-alt="High-detail dermatological diagnostic image on a screen with digital annotation overlays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBloXjhhR7jFjcy5cDtN87Jz_bvH_rU_2yGNafDvVVvfzId7SUdSAS0P-qTLxkzjTPr1j8-BxqAGlav9vUL2aBxKDE2vamxBx2PQH3ybBHaHRtSLNdnqlYlZ5n3kx3XHN__tVRHxVOJscm1Ma-EdOGtjZRTRgj2G9WAqTpmt4RbEpuJ6_YqtOOuHCY1Bux7QPzKlWI5nb94q1zuqz6irhBN7rckZArpvOu2vgR0CK6PsCMUSfGTodooHGCOsiEMaqB2IrnIoAv2E5A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#2A2430]/60 to-transparent flex items-end p-6">
+<div class="bg-[#2A2430] text-white px-3 py-1 rounded-full text-[10px] font-label-caps flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                        Improved Accuracy
+                                    </div>
+</div>
+</div>
+<div class="flex flex-col justify-center space-y-4">
+<div class="p-4 border border-[#EFE3D4] rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-xs text-stone-400">Class: Seborrheic Keratosis</span>
+<span class="px-2 py-0.5 bg-[#3D3545] text-white rounded text-[10px] font-label-caps">Improved</span>
+</div>
+<p class="text-sm font-newsreader italic">"Enhanced texture synthesis for melanated skin types allowed the model to distinguish benign lesions from pigmented malignancies with 18% higher specificity."</p>
+</div>
+<div class="p-4 border border-[#EFE3D4] rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-xs text-stone-400">Class: Basal Cell Carcinoma</span>
+<span class="px-2 py-0.5 bg-[#3D3545] text-white rounded text-[10px] font-label-caps">Improved</span>
+</div>
+<p class="text-sm font-newsreader italic">"Reduced false-negatives across Fitzpatrick IV-VI cohorts by integrating high-fidelity synthetic vascular patterns."</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Summary Panel -->
+<aside class="col-span-4 space-y-6 sticky top-24">
+<!-- Bias Score Before -->
+<div class="bg-white p-8 border border-[#EFE3D4] rounded-sm">
+<p class="font-label-caps text-xs text-stone-400 mb-4">Initial Bias Score (Baseline)</p>
+<div class="flex items-baseline gap-2">
+<span class="text-stat-numeral font-stat-numeral text-primary">0.55</span>
+<span class="text-primary text-sm font-label-caps">Critical</span>
+</div>
+<div class="w-full h-1.5 bg-[#F2EDE6] mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[55%]"></div>
+</div>
+</div>
+<!-- Bias Score After -->
+<div class="bg-white p-8 border border-[#EFE3D4] rounded-sm">
+<p class="font-label-caps text-xs text-stone-400 mb-4">Current Bias Score (Augmented)</p>
+<div class="flex items-baseline gap-2">
+<span class="text-stat-numeral font-stat-numeral text-tertiary">0.18</span>
+<span class="text-tertiary text-sm font-label-caps">Optimal</span>
+</div>
+<div class="w-full h-1.5 bg-[#F2EDE6] mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[18%]"></div>
+</div>
+</div>
+<!-- Total Images -->
+<div class="bg-white p-8 border border-[#EFE3D4] rounded-sm flex justify-between items-center">
+<div>
+<p class="font-label-caps text-xs text-stone-400">Total Audit Images</p>
+<span class="text-2xl font-newsreader font-bold text-[#2A2430]">28,450</span>
+</div>
+<span class="material-symbols-outlined text-stone-300 text-4xl">folder_open</span>
+</div>
+<!-- Synthetic Samples -->
+<div class="bg-[#FAF9F6] p-8 border border-[#EFE3D4] rounded-sm border-dashed">
+<div>
+<p class="font-label-caps text-xs text-stone-400">Synthetic Samples Added</p>
+<span class="text-2xl font-newsreader font-bold text-tertiary">+12,200</span>
+</div>
+<p class="text-[11px] text-stone-500 mt-4 leading-relaxed font-newsreader italic">Generated using DermEquity GAN-v4 to fill clinical representation gaps identified in Q2.</p>
+</div>
+<button class="w-full border-2 border-[#2A2430] py-4 rounded-lg font-label-caps text-[#2A2430] hover:bg-[#2A2430] hover:text-white transition-all duration-300">
+                        View Full Metadata
+                    </button>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#EFE3D4] py-12 mt-20 bg-[#FAF9F6]">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div>
+<h4 class="text-lg font-semibold text-[#2A2430] font-newsreader">DermEquity Clinical AI</h4>
+<p class="font-newsreader text-sm uppercase tracking-widest text-stone-400 mt-2">© 2024 DermEquity Clinical AI. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-6 md:justify-end">
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Privacy Policy</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Audit Standards</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Fairness Methodology</a>
+<a class="font-newsreader text-sm uppercase tracking-widest text-stone-400 hover:text-[#B96A50] transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
